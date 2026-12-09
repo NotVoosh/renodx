@@ -1551,6 +1551,7 @@ const ShaderItem INITIAL_SHADERS[] = {
       UberHDLinearOnDraw(0xD3CE0801),
 	  UberHDGammaOnDraw(0xD0045A15),
       UberHDLinearOnDraw(0xD457F90B),
+      UberHDLinearOnDraw(0xD2017E73),
 	  UberHDLinearOnDraw(0xD4543B6E),
 	  UberHDLinearOnDraw(0xD86170D7),
       UberHDLinearOnDraw(0xDD275CEA),
