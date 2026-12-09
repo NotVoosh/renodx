@@ -2682,6 +2682,9 @@ const ShaderItem INITIAL_SHADERS[] = {
     UpgradeRTVShader(0x3F2260DA), // Sunshafts Composite
     UpgradeRTVShader(0x82ABB5A1), // Sunshafts Composite
     UpgradeRTVShader(0x71A08591), // PostFX DoF
+    // Dawn of War 4
+    UpgradeRTVShader(0xE31FCB84), // FinalPass
+    UpgradeRTVShader(0xED9AF633), // FinalPass
     // Lightmatter
     UpgradeRTVReplaceShader(0x48647293), // TemporalReprojection
     //CustomSwapchainShader(0x20133A8B),
@@ -3414,6 +3417,16 @@ void AddLISBtSUpgrades() {
       });
 }
 
+void AddDawnOfWar4Upgrades() {
+      renodx::mods::swapchain::resource_upgrade_infos.push_back({
+          .old_format = reshade::api::format::r8g8b8a8_typeless,
+          .new_format = reshade::api::format::r16g16b16a16_typeless,
+          .ignore_size = true,
+          .use_resource_view_cloning = true,
+          .use_resource_view_hot_swap = true,
+      });
+}
+
 void AddSolateriaUpgrades() {
       renodx::mods::swapchain::swap_chain_upgrade_targets.push_back({
           .old_format = reshade::api::format::r8g8b8a8_typeless,
@@ -3480,6 +3493,8 @@ void AddGamePatches() {
     } else if(filename == "Aniimo.exe"){
     AddUnrealEngineUpgrades();
     renodx::mods::shader::expected_constant_buffer_space = 50;
+    } else if(filename == "DawnOfWar4.exe"){
+    AddDawnOfWar4Upgrades();
   } else {
     return;
   }
@@ -3612,6 +3627,13 @@ const std::unordered_map<
             "Descenders.exe",
             {
               {"Use_Swapchain_Proxy", 1.f},
+            },
+        },
+        {
+            "DawnOfWar4.exe",
+            {
+              {"Upgrade_R8G8B8A8_TYPELESS", UPGRADE_TYPE_NONE},
+              {"Use_Resource_Cloning", 1.f},
             },
         },
         {
@@ -3749,6 +3771,7 @@ const std::unordered_map<
             "Life is Strange - Before the Storm.exe",
             {
                 {"Upgrade_R8G8B8A8_TYPELESS", UPGRADE_TYPE_NONE},
+                {"Use_Resource_Cloning", 1.f},
             },
         },
         {
