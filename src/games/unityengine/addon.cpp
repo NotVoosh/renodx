@@ -1707,6 +1707,22 @@ const ShaderItem INITIAL_SHADERS[] = {
     /*CustomShaderEntry(0x6CA6AD34),  // FinalVisualAdjustments
     CustomShaderEntry(0x3D4B34E8),*/
     //CustomShaderEntry(0x25AD4F0D),
+    CustomShaderEntry(0xBC287AEC),  // SMT3HD AtlusMat_Adjust
+    CustomShaderEntry(0x909E62BB),  // SMT3HD AtlusMat_FldFilter
+    CustomShaderEntryCallback(0x04397738, [](reshade::api::command_list* cmd_list) {  // SMT3HD SemiTransparent 3D scene composite
+      const auto& rtvs = renodx::utils::swapchain::GetRenderTargets(cmd_list);
+      if (rtvs.empty() || rtvs[0].handle == 0u) return false;
+      auto* device = cmd_list->get_device();
+      auto res = device->get_resource_from_view(rtvs[0]);
+      if (res.handle == 0u) return false;
+      auto desc = device->get_resource_desc(res);
+      auto bb_desc = renodx::utils::swapchain::GetBackBufferDesc(device);
+      return (bb_desc.texture.width != 0u
+              && desc.texture.width == bb_desc.texture.width
+              && desc.texture.height == bb_desc.texture.height)
+                 ? CountGammaTonemap1(cmd_list)
+                 : false;
+    }),
     ////// CUSTOM END //////
     ////// DIVISION START //////
       // Bloom
